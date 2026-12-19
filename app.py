@@ -1,9 +1,10 @@
 import re
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 import os
 from dotenv import load_dotenv
+from functools import wraps
 
 load_dotenv()
 app = Flask(__name__)
@@ -23,7 +24,13 @@ class Poem(db.Model):
 def make_slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
-
+def login_required(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        if not session.get("logged_in"):
+            return redirect(url_for("login"))
+        return f(*args, **kwargs)
+    return wrapper
 
 
 
@@ -40,6 +47,7 @@ def poem_detail(slug):
     poem = Poem.query.filter_by(slug=slug).first_or_404()
     return render_template("poem_detail.html", poem=poem)
 @app.route("/admin/add", methods=["GET", "POST"])
+@login_required
 def add_poem():
     if request.method == "POST":
         title = request.form["title"].strip()
@@ -55,7 +63,14 @@ def add_poem():
         return redirect(url_for("poem_detail", slug=slug))
 
     return render_template("add_poem.html")
+@app.route("/admin/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        if request.form["password"] == os.environ["ADMIN_PASSWORD"]:
+            session["logged_in"] = True
+            return redirect(url_for("add_poem"))
+        return "Wrong password.", 401
 
-
+    return render_template("login.html")
 if __name__ == "__main__":
     app.run(debug=True)
