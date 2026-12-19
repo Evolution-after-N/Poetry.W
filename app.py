@@ -39,12 +39,18 @@ def login_required(f):
         return f(*args, **kwargs)
     return wrapper
 
-
+SECTIONS = [
+    {
+        "name": "Poetry",
+        "description": "Cool poems, last time I checked",
+        "endpoint": "poetry_list",
+    },
+]
 
 
 @app.route("/")
 def home():
-    return "Homepage works"
+    return render_template("home.html", sections=SECTIONS)
 @app.route("/poetry/")
 def poetry_list():
     poems = Poem.query.order_by(Poem.created_at.desc()).all()
