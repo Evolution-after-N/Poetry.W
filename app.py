@@ -5,6 +5,7 @@ from datetime import datetime
 import os
 from dotenv import load_dotenv
 from functools import wraps
+import nh3
 
 load_dotenv()
 app = Flask(__name__)
@@ -23,6 +24,12 @@ class Poem(db.Model):
 
 def make_slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+ALLOWED_TAGS = {"p", "br", "em", "strong", "span"}
+ALLOWED_ATTRS = {
+    "p": {"class"},
+    "span": {"class"},
+}
 
 def login_required(f):
     @wraps(f)
@@ -51,7 +58,7 @@ def poem_detail(slug):
 def add_poem():
     if request.method == "POST":
         title = request.form["title"].strip()
-        body = request.form["body"].strip()
+        body = nh3.clean(request.form["body"], tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS).strip()
         slug = make_slug(title)
 
         if Poem.query.filter_by(slug=slug).first():

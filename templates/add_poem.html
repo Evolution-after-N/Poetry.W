@@ -2,21 +2,40 @@
 <html>
 <head>
     <title>Add poem</title>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 </head>
 <body>
     <h1>Add a poem</h1>
-    <form method="post">
+    <form method="post" id="poem-form">
         <p>
-            <label>Title<<br>
+            <label>Title<br>
             <input type="text" name="title" required>
-        </label>
+            </label>
         </p>
-        <p>
-        <label>Poem<br>
-        <textarea name="body" rows="20" cols="60" required></textarea>
-        </label>
-        </p>
-        <button type=""submit">Save</button>
+
+        <p>Poem</p>
+        <div id="editor" style="height: 400px;"></div>
+        <input type="hidden" name="body" id="body-input">
+
+        <button type="submit">Save</button>
     </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script>
+        const quill = new Quill("#editor", {
+            theme: "snow",
+            modules: {
+                toolbar: [
+                    ["italic", "bold"],
+                    [{ size: ["small", false] }],
+                    [{ indent: "-1" }, { indent: "+1" }]
+                ]
+            }
+        });
+
+        document.getElementById("poem-form").addEventListener("submit", function () {
+            document.getElementById("body-input").value = quill.root.innerHTML;
+        });
+    </script>
 </body>
 </html>

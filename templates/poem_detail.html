@@ -2,13 +2,11 @@
 <html>
 <head>
     <title>{{ poem.title }}</title>
-    <style>
-        .poem-body { white-space: pre-wrap; }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 </head>
 <body>
     <a href="/poetry/">&larr; Back to poetry</a>
     <h1>{{ poem.title }}</h1>
-    <div class ="poem-body">{{ poem.body }}</div>
+    <div class="ql-snow"><div class="ql-editor">{{ poem.body|safe }}</div></div>
 </body>
-</html>
+</html>s
