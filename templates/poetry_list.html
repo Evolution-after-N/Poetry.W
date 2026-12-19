@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poetry</title>
+</head>
+<body>
+    <h1>Poetry</h1>
+    {% for poem in poems %}
+        <p><a href="/poetry/{{ poem.slug }}/">{{ poem.title }}</a></p>
+    {% endfor %}
+</body>
+</html>

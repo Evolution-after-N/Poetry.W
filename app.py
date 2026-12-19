@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 app = Flask(__name__)
@@ -25,6 +25,14 @@ class Poem(db.Model):
 @app.route("/")
 def home():
     return "Homepage works"
+@app.route("/poetry/")
+def poetry_list():
+    poems = Poem.query.order_by(Poem.created_at.desc()).all()
+    return render_template("poetry_list.html", poems=poems)
+@app.route("/poetry/<slug>/")
+def poem_detail(slug):
+    poem = Poem.query.filter_by(slug=slug).first_or_404()
+    return render_template("poem_detail.html", poem=poem)
 
 if __name__ == "__main__":
     app.run(debug=True)
