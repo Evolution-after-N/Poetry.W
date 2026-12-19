@@ -1,12 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Poetry</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Poetry{% endblock %}
+
+{% block content %}
     <h1>Poetry</h1>
-    {% for poem in poems %}
-        <p><a href="/poetry/{{ poem.slug }}/">{{ poem.title }}</a></p>
-    {% endfor %}
-</body>
-</html>
+    <div class="poem-cards">
+        {% for poem in poems %}
+            <a class="card card-small" href="{{ url_for('poem_detail', slug=poem.slug) }}">
+                <h2>{{ poem.title }}</h2>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %}
