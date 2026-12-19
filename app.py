@@ -2,9 +2,13 @@ import re
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///poems.db"
-
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 db = SQLAlchemy(app)
 
 class Poem(db.Model):
@@ -42,8 +46,8 @@ def add_poem():
         body = request.form["body"].strip()
         slug = make_slug(title)
 
-        if Poem.query.filter_by(slug=slug). first():
-            return "A poem with that title already exists.",
+        if Poem.query.filter_by(slug=slug).first():
+            return "A poem with that title already exists.", 400
 
         poem = Poem(title=title, slug=slug, body=body)
         db.session.add(poem)
