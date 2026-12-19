@@ -1,4 +1,5 @@
-from flask import Flask, render_template
+import re
+from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 app = Flask(__name__)
@@ -15,7 +16,8 @@ class Poem(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 
-
+def make_slug(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
 
@@ -33,6 +35,23 @@ def poetry_list():
 def poem_detail(slug):
     poem = Poem.query.filter_by(slug=slug).first_or_404()
     return render_template("poem_detail.html", poem=poem)
+@app.route("/admin/add", methods=["GET", "POST"])
+def add_poem():
+    if request.method == "POST":
+        title = request.form["title"].strip()
+        body = request.form["body"].strip()
+        slug = make_slug(title)
+
+        if Poem.query.filter_by(slug=slug). first():
+            return "A poem with that title already exists.",
+
+        poem = Poem(title=title, slug=slug, body=body)
+        db.session.add(poem)
+        db.session.commit()
+        return redirect(url_for("poem_detail", slug=slug))
+
+    return render_template("add_poem.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
