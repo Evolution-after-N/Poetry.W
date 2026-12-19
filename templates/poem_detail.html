@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{ poem.title }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
-</head>
-<body>
-    <a href="/poetry/">&larr; Back to poetry</a>
+{% extends "base.html" %}
+
+{% block title %}{{ poem.title }}{% endblock %}
+
+{% block content %}
+    <a class="back" href="{{ url_for('poetry_list') }}">&larr; Poetry</a>
     <h1>{{ poem.title }}</h1>
-    <div class="ql-snow"><div class="ql-editor">{{ poem.body|safe }}</div></div>
-</body>
-</html>s
+    <div class="poem-body">{{ poem.body|safe }}</div>
+{% endblock %}
