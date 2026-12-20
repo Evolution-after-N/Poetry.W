@@ -30,7 +30,11 @@ ALLOWED_ATTRS = {
     "p": {"class"},
     "span": {"class"},
 }
-
+def clean_body(html):
+    html = nh3.clean(html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS)
+    html = re.sub(r"(?:&nbsp;|\s)+</p>", "</p>", html)
+    html = re.sub(r"<p>\s*</p>", "<p><br></p>", html)
+    return html.strip()
 def login_required(f):
     @wraps(f)
     def wrapper(*args, **kwargs):
@@ -64,7 +68,7 @@ def poem_detail(slug):
 def add_poem():
     if request.method == "POST":
         title = request.form["title"].strip()
-        body = nh3.clean(request.form["body"], tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS).strip()
+        body = clean_body(request.form["body"])
         slug = make_slug(title)
 
         if Poem.query.filter_by(slug=slug).first():
@@ -85,5 +89,18 @@ def login():
         return "Wrong password.", 401
 
     return render_template("login.html")
+@app.route("/admin/delete/<int:poem_id>", methods=["POST"])
+@login_required
+def delete_poem(poem_id):
+    poem = db.get_or_404(Poem, poem_id)
+    db.session.delete(poem)
+    db.session.commit()
+    return redirect(url_for("admin_poems"))
+@app.route("/admin/poems")
+@login_required
+def admin_poems():
+    poems = Poem.query.order_by(Poem.created_at.desc()).all()
+    return render_template("admin_poems.html", poems=poems)
+
 if __name__ == "__main__":
     app.run(debug=True)
