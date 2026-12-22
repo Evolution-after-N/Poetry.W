@@ -121,3 +121,52 @@ a:hover {
     .poem-body .ql-indent-2 { padding-left: 2.5em; }
     .poem-body .ql-indent-3 { padding-left: 3.75em; }
 }
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow {
+    border: 1px solid rgba(198, 213, 144, 0.4);
+}
+
+.ql-container.ql-snow {
+    font-family: inherit;
+    font-size: 1.25rem;
+}
+
+.ql-editor {
+    color: var(--text);
+    background: var(--bg);
+}
+
+.ql-snow .ql-stroke {
+    stroke: var(--text);
+}
+
+.ql-snow .ql-fill {
+    fill: var(--text);
+}
+
+.ql-snow .ql-picker {
+    color: var(--text);
+}
+
+input[type="text"] {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid rgba(198, 213, 144, 0.4);
+    font: inherit;
+    padding: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid rgba(198, 213, 144, 0.4);
+    font: inherit;
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--text);
+}

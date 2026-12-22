@@ -1,11 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add poem</title>
+{% extends "base.html" %}
+
+{% block title %}Add poem{% endblock %}
+
+{% block head %}
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
-</head>
-<body>
+{% endblock %}
+
+{% block content %}
     <h1>Add a poem</h1>
+    <p><a href="{{ url_for('admin_poems') }}">Manage poems</a></p>
     <form method="post" id="poem-form">
         <p>
             <label>Title<br>
@@ -38,5 +41,4 @@
             document.getElementById("body-input").value = quill.root.innerHTML;
         });
     </script>
-</body>
-</html>
+{% endblock %}
