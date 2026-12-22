@@ -86,9 +86,9 @@ def login():
         if request.form["password"] == os.environ["ADMIN_PASSWORD"]:
             session["logged_in"] = True
             return redirect(url_for("add_poem"))
-        return "Wrong password.", 401
+        return render_template("login.html", error="Wrong password."), 401
 
-    return render_template("login.html")
+    return render_template("login.html", error=None)
 @app.route("/admin/delete/<int:poem_id>", methods=["POST"])
 @login_required
 def delete_poem(poem_id):

@@ -148,7 +148,8 @@ a:hover {
     color: var(--text);
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
     background: var(--bg);
     color: var(--text);
     border: 1px solid rgba(198, 213, 144, 0.4);
@@ -169,4 +170,10 @@ button {
 
 button:hover {
     border-color: var(--text);
+}
+
+.error {
+    border: 1px solid rgba(198, 213, 144, 0.4);
+    padding: 0.5rem 1rem;
+    font-style: italic;
 }
